@@ -24,9 +24,9 @@
 <main>
   <section class="hero">
     <div class="hero-inner">
-      <h1>A clear one-page website for your new local business.</h1>
+      <h1>A clear one-page website for your local business.</h1>
       <p>Menu or service list, hours, location, and how to order or book, all on one page customers can read on a phone.</p>
-      <p class="hero-note">Built for newly opened restaurants, cafes, salons, and barbershops. Fixed price, agreed before work starts.</p>
+      <p class="hero-note">Built for independent restaurants, cafes, bakeries, salons, and barbershops. Ready in 2 to 3 days, fixed price agreed before work starts.</p>
       <a class="btn" href="#contact">Request a free mock-up</a>
       <a class="btn btn-outline" href="#samples">See sample pages</a>
     </div>
@@ -68,6 +68,7 @@
       <p class="lead reveal">Open a full demo page on your phone. These are fictional businesses, not real clients.</p>
       <div class="sample-grid" data-stagger=".sample">
         <article class="sample">
+          <img class="sample-thumb" src="demo/harbor-street-coffee/img/hero.jpg" alt="Harbor Street Coffee demo preview" width="1600" height="1067" loading="lazy" decoding="async">
           <span class="sample-label">DEMO - NOT A REAL CLIENT</span>
           <h3>Harbor Street Coffee</h3>
           <p class="small">Coffee and bakery, Brooklyn. Short menu, 12 items.</p>
@@ -75,6 +76,7 @@
         </article>
 
         <article class="sample">
+          <img class="sample-thumb" src="demo/the-copper-kettle/img/hero.jpg" alt="The Copper Kettle brunch cafe demo preview" width="1600" height="2000" loading="lazy" decoding="async">
           <span class="sample-label">DEMO - NOT A REAL CLIENT</span>
           <h3>The Copper Kettle</h3>
           <p class="small">Brunch cafe, Manchester. Menu in sections, 14 items.</p>
@@ -82,6 +84,7 @@
         </article>
 
         <article class="sample">
+          <img class="sample-thumb" src="demo/saffron-and-salt/img/hero.jpg" alt="Saffron &amp; Salt grill restaurant demo preview" width="1600" height="1067" loading="lazy" decoding="async">
           <span class="sample-label">DEMO - NOT A REAL CLIENT</span>
           <h3>Saffron &amp; Salt</h3>
           <p class="small">Grill restaurant, Dubai. Larger menu, 20 items.</p>
@@ -89,6 +92,7 @@
         </article>
 
         <article class="sample">
+          <img class="sample-thumb" src="demo/northgate-barber-room/img/hero.jpg" alt="Northgate Barber Room demo preview" width="1600" height="900" loading="lazy" decoding="async">
           <span class="sample-label">DEMO - NOT A REAL CLIENT</span>
           <h3>Northgate Barber Room</h3>
           <p class="small">Barbershop, Leeds. Price list, barbers and a sticky booking button.</p>
@@ -96,6 +100,7 @@
         </article>
 
         <article class="sample">
+          <img class="sample-thumb" src="demo/linden-and-stone/img/hero.jpg" alt="Linden &amp; Stone Salon demo preview" width="1600" height="1044" loading="lazy" decoding="async">
           <span class="sample-label">DEMO - NOT A REAL CLIENT</span>
           <h3>Linden &amp; Stone Salon</h3>
           <p class="small">Hair, colour &amp; nail studio, Portland. Service menu, stylists and booking picker.</p>
@@ -144,9 +149,21 @@
       </div>
     </section>
 
+    <section id="spreadsheets" class="reveal">
+      <h2>Excel &amp; Google Sheets Trackers</h2>
+      <p class="lead">Also available for independent shops and founders: custom cost, commission, and cash ledgers.</p>
+      <div class="card">
+        <ul>
+          <li><strong>Restaurant &amp; Cafe Recipe Costing:</strong> Ingredient unit cost, dish margin %, and menu pricing sheet.</li>
+          <li><strong>Salon &amp; Barbershop Commission Tracker:</strong> Chair/booth rent, tiered commission splits, tips, and supply ledger.</li>
+          <li><strong>Ready-made personal &amp; household budget templates:</strong> <a href="https://evacheecks.gumroad.com">Browse templates on Gumroad ($0 to $12)</a> or <a href="https://www.fiverr.com/eva_cheeks">request a custom workbook on Fiverr (from $35)</a>.</li>
+        </ul>
+      </div>
+    </section>
+
     <section id="contact" class="reveal">
       <h2>Request a free mock-up or get in touch</h2>
-      <p class="lead">Tell us your business name and city to see a free draft preview, or email directly.</p>
+      <p class="lead">Tell us your business name and city to see a free draft preview, or email <a href="mailto:evacheecks@gmail.com">evacheecks@gmail.com</a> directly.</p>
       <div class="card">
         <form class="contact-form" id="mockupForm" data-email="evacheecks@gmail.com">
           <div class="form-grid">
@@ -174,7 +191,8 @@
           </div>
           <div class="form-actions">
             <button type="submit" class="btn btn-small">Send request by email</button>
-            <span class="small" id="formStatus" aria-live="polite">Opens your email app addressed to <a href="mailto:evacheecks@gmail.com">evacheecks@gmail.com</a>, or message via <a href="https://www.fiverr.com/eva_cheeks">Fiverr</a>.</span>
+            <button type="button" class="btn btn-small btn-soft" id="copyEmailBtn">Copy email: evacheecks@gmail.com</button>
+            <span class="small" id="formStatus" aria-live="polite">Or message via <a href="https://www.fiverr.com/eva_cheeks">Fiverr</a>.</span>
           </div>
         </form>
       </div>
@@ -256,6 +274,24 @@
       var st = document.getElementById('formStatus');
       if (st) st.textContent = 'Opening your email client addressed to evacheecks@gmail.com…';
     });
+
+    var copyBtn = document.getElementById('copyEmailBtn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var addr = 'evacheecks@gmail.com';
+        var st = document.getElementById('formStatus');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(addr).then(function () {
+            copyBtn.textContent = 'Copied: evacheecks@gmail.com';
+            if (st) st.textContent = 'Email copied — paste it into any email app to message Eva.';
+          }).catch(function () {
+            if (st) st.textContent = 'Email: evacheecks@gmail.com';
+          });
+        } else {
+          if (st) st.textContent = 'Email: evacheecks@gmail.com';
+        }
+      });
+    }
   })();
 </script>
 </body>

@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-18.v4",
+  "version": "2026-12-05.v5",
   "business": {
     "name": "Eva Cheeks",
     "email": "evacheecks@gmail.com",
@@ -24,12 +24,11 @@
   },
   "scope": {
     "established_no_website_effective_date": "2026-11-19",
-    "review_date": "2026-12-02",
-    "in_scope_types": ["cafe", "bakery", "restaurant", "barbershop", "hair_salon", "nail_salon"],
+    "review_date": "2026-12-05",
+    "in_scope_types": ["cafe", "bakery", "restaurant", "barbershop", "hair_salon", "nail_salon", "mobile_coffee_cart"],
     "age_gate_for_no_website_cohort": "any_age",
     "excluded": [
-      "us_food_trucks",
-      "mobile_coffee_carts",
+      "us_highway_food_trucks",
       "chains_and_franchises",
       "second_locations",
       "custom_websites",
@@ -126,19 +125,19 @@
   "templates": {
     "template_a_food_cold_email": {
       "subject": "menu page for {Business_Lower}?",
-      "body": "Hi {Name_or_there},\n\nCongrats on opening {Business Name} in {Area}! {Specific_Detail}\n\nI noticed you don't have a menu page yet, so people searching for you can't see prices or hours on their phone. I build simple one-page sites for new {cafes / restaurants / bakeries}: menu, hours, map, and an order or WhatsApp button, ready in 3 days.\n\nHere's an example: {Demo_URL}\n\nWant me to mock one up for {Business Name}? No cost to see it.\n\nEva Cheeks\nPortfolio: https://evacheecks.github.io/\nFiverr: https://www.fiverr.com/eva_cheeks/design-a-one-page-website-for-your-restaurant-or-cafe\n\nTo opt out or unsubscribe, reply with stop."
+      "body": "Hi {Name_or_there},\n\nCongrats on opening {Business Name} in {Area} — {Specific_Detail}\n\nRight now people searching for you on their phone can't see your prices or hours in one click. I build fast one-page menu sites (menu, hours, map & order/WhatsApp button), ready in 2 to 3 days.\n\nExample: {Demo_URL}\n\nWant me to send a free mock-up built for {Business Name}?\n\nEva Cheeks\nhttps://evacheecks.github.io/\n\nTo opt out or unsubscribe, reply with stop."
     },
     "template_a_established_food_cold_email": {
       "subject": "menu page for {Business_Lower}?",
-      "body": "Hi {Name_or_there},\n\nI came across {Business Name} in {Area} — {Specific_Detail}\n\n{Accurate_Premise_Sentence_e_g_No_own_website_or_Replace_static_PDF_or_Google_Slides_with_one_mobile_menu_page} I build simple one-page sites for independent {cafes / restaurants / bakeries}: menu, hours, map, and an order or WhatsApp button, ready in 3 days.\n\nHere's an example: {Demo_URL}\n\nWant me to mock one up for {Business Name}? No cost to see it.\n\nEva Cheeks\nPortfolio: https://evacheecks.github.io/\nFiverr: https://www.fiverr.com/eva_cheeks/design-a-one-page-website-for-your-restaurant-or-cafe\n\nTo opt out or unsubscribe, reply with stop."
+      "body": "Hi {Name_or_there},\n\nI came across {Business Name} in {Area} — {Specific_Detail}\n\n{Accurate_Premise_Sentence_e_g_No_own_website_or_Replace_static_PDF_or_Google_Slides_with_one_mobile_menu_page} I build fast one-page menu sites for independent {cafes / restaurants / bakeries} (menu, hours, map & order/WhatsApp button), ready in 2 to 3 days.\n\nExample: {Demo_URL}\n\nWant me to send a free mock-up built for {Business Name}?\n\nEva Cheeks\nhttps://evacheecks.github.io/\n\nTo opt out or unsubscribe, reply with stop."
     },
     "template_b_salon_barber_cold_email": {
       "subject": "service & price page for {Business_Lower}?",
-      "body": "Hi {Name_or_there},\n\nCongrats on opening {Business Name} in {Area}! {Specific_Detail}\n\nRight now new clients have to DM or call you for service prices. I build simple one-page sites for new {salons / barbershops / nail studios}: service & price list, hours, map, and a Book or WhatsApp button, ready in 3 days.\n\nHere's an example: {Demo_URL}\n\nWant me to mock one up for {Business Name}? No cost to see it.\n\nEva Cheeks\nPortfolio: https://evacheecks.github.io/\nFiverr: https://www.fiverr.com/eva_cheeks/design-a-one-page-website-for-your-restaurant-or-cafe\n\nTo opt out or unsubscribe, reply with stop."
+      "body": "Hi {Name_or_there},\n\nCongrats on opening {Business Name} in {Area} — {Specific_Detail}\n\nRight now new clients have to message or call for service prices. I build fast one-page sites for {salons / barbershops / nail studios} (service list, prices, hours, map & Book/WhatsApp button), ready in 2 to 3 days.\n\nExample: {Demo_URL}\n\nWant me to send a free mock-up built for {Business Name}?\n\nEva Cheeks\nhttps://evacheecks.github.io/\n\nTo opt out or unsubscribe, reply with stop."
     },
     "template_b_established_salon_barber_cold_email": {
       "subject": "service & price page for {Business_Lower}?",
-      "body": "Hi {Name_or_there},\n\nI came across {Business Name} in {Area} — {Specific_Detail}\n\nI noticed {Business Name} doesn't have its own website yet, so new clients searching on their phone have to call or message for service prices. I build simple one-page sites for independent {salons / barbershops / nail studios}: service & price list, hours, map, and a Book or WhatsApp button, ready in 3 days.\n\nHere's an example: {Demo_URL}\n\nWant me to mock one up for {Business Name}? No cost to see it.\n\nEva Cheeks\nPortfolio: https://evacheecks.github.io/\nFiverr: https://www.fiverr.com/eva_cheeks/design-a-one-page-website-for-your-restaurant-or-cafe\n\nTo opt out or unsubscribe, reply with stop."
+      "body": "Hi {Name_or_there},\n\nI came across {Business Name} in {Area} — {Specific_Detail}\n\n{Accurate_Premise_Sentence} I build fast one-page sites for independent {salons / barbershops / nail studios} (service list, prices, hours, map & Book/WhatsApp button), ready in 2 to 3 days.\n\nExample: {Demo_URL}\n\nWant me to send a free mock-up built for {Business Name}?\n\nEva Cheeks\nhttps://evacheecks.github.io/\n\nTo opt out or unsubscribe, reply with stop."
     },
     "template_c_followup_email": {
       "subject": "Re: {Original_Subject}",
@@ -146,7 +145,7 @@
     },
     "template_d_positive_reply_intake": {
       "subject": "Re: {Original_Subject}",
-      "body": "Hi {Name_or_there},\n\nGreat! Send me your menu or service price list (a photo or PDF is fine), your opening hours, address, and the booking/WhatsApp/order link you want on the main button, and I'll send a live mock-up preview within 48 hours.\n\nIf you like the preview and want to keep it, fixed pricing is:\n- Starter (up to 15 items): $50\n- Core (16 to 30 items): $75\n- Full (31 to 60 items): $90 to $120\n(Includes one round of changes and full handover.)\nEmerging markets (Region B): $50 up to 30 items, $65 for 31 to 60 items.\n\nEva Cheeks\nhttps://evacheecks.github.io/"
+      "body": "Hi {Name_or_there},\n\nGreat! Send me your menu or service price list (a photo or PDF is fine), your opening hours, address, and the booking/WhatsApp/order link you want on the main button, and I'll send a live mock-up preview within 48 hours.\n\nIf you like the preview and want to keep it, fixed pricing is:\n- Starter (up to 15 items): $50\n- Core (16 to 30 items): $75\n- Full (31 to 60 items): $90 to $120\n(Includes one round of changes and full handover.)\nEmerging markets (Region B): $50 up to 30 items, $65 for 31 to 60 items.\n\nPayment is via Payoneer Request a Payment or Fiverr escrow (https://www.fiverr.com/eva_cheeks).\n\nEva Cheeks\nhttps://evacheecks.github.io/"
     },
     "template_e_courtesy_optout_reply": {
       "label_required": "EVA/Courtesy",

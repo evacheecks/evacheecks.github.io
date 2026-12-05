@@ -160,6 +160,15 @@ li { margin: 6px 0; }
   transform: translateY(-5px);
   box-shadow: 0 16px 34px rgba(10, 67, 64, 0.12);
 }
+.sample-thumb {
+  display: block;
+  width: 100%;
+  height: 156px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  background: var(--teal-light);
+}
 .sample-label {
   display: inline-block;
   color: var(--teal);
@@ -251,6 +260,12 @@ footer { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 18px;
   cursor: pointer;
 }
 .btn-small:hover { background: var(--teal-dark); }
+.btn-soft {
+  background: var(--teal-light);
+  color: var(--teal-dark);
+  box-shadow: none;
+}
+.btn-soft:hover { background: #d5e8e6; box-shadow: 0 4px 12px rgba(10, 67, 64, 0.1); }
 
 /* Studio motion choreography */
 @keyframes orbFloat {
