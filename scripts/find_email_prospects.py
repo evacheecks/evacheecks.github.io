@@ -231,6 +231,12 @@ def strip_html(html: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+MENU_MEDIA_HINT_RE = re.compile(
+    r"\b(menu|price\s*list|pricelist|pricing|tariff|appetizer|mains|entrees|desserts|coffee|drinks|beverages|services)\b",
+    re.I,
+)
+
+
 def extract_outbound_urls(html: str, source_url: str = "") -> list[str]:
     """Extract outbound http(s) URLs from anchors and hydrated JSON payloads (ignoring static assets)."""
     if not html:
@@ -238,12 +244,14 @@ def extract_outbound_urls(html: str, source_url: str = "") -> list[str]:
     norm = normalize_embedded_escapes(html)
     src_host = urllib.parse.urlparse(source_url).netloc.lower() if source_url else ""
     raw_urls = []
-    raw_urls.extend(re.findall(r'href=["\'](https?://[^"\'\s<>]+)["\']', norm, flags=re.I))
-    raw_urls.extend(re.findall(r'"url"\s*:\s*"(https?://[^"\s<>]+)"', norm, flags=re.I))
+    raw_urls.extend(re.findall(r'href=["\']((?:https?:)?//[^"\'\s<>]+)["\']', norm, flags=re.I))
+    raw_urls.extend(re.findall(r'"url"\s*:\s*"((?:https?:)?//[^"\s<>]+)"', norm, flags=re.I))
 
     seen = set()
     outbound = []
     for u in raw_urls:
+        if u.startswith("//"):
+            u = "https:" + u
         u = u.rstrip(").,;")
         parsed = urllib.parse.urlparse(u)
         host = parsed.netloc.lower()
@@ -258,6 +266,34 @@ def extract_outbound_urls(html: str, source_url: str = "") -> list[str]:
             seen.add(u)
             outbound.append(u)
     return outbound
+
+
+def extract_menu_media_hints(html: str) -> list[str]:
+    """Flag embedded PDF links and gallery/menu images whose src/alt/caption suggest a menu or price list."""
+    if not html:
+        return []
+    hints = []
+    seen = set()
+    norm = normalize_embedded_escapes(html)
+    for pdf in re.findall(r'href=["\']((?:https?:)?//[^"\'\s<>]+\.pdf(?:\?[^"\'\s<>]*)?)["\']', norm, flags=re.I):
+        u = ("https:" + pdf) if pdf.startswith("//") else pdf
+        if u not in seen:
+            seen.add(u)
+            hints.append(f"pdf:{u}")
+    for tag in re.findall(r"<img\b[^>]*>", norm, flags=re.I):
+        src_m = re.search(r'src=["\']([^"\']+)["\']', tag, flags=re.I)
+        alt_m = re.search(r'alt=["\']([^"\']*)["\']', tag, flags=re.I)
+        cap_m = re.search(r'data-caption=["\']([^"\']*)["\']', tag, flags=re.I)
+        src = src_m.group(1) if src_m else ""
+        label = " ".join(x for x in (alt_m.group(1) if alt_m else "", cap_m.group(1) if cap_m else "") if x).strip()
+        if "data:image" in src.lower():
+            continue
+        if MENU_MEDIA_HINT_RE.search(src) or (label and MENU_MEDIA_HINT_RE.search(label)):
+            item = f"img:{label or src}"
+            if item not in seen:
+                seen.add(item)
+                hints.append(item)
+    return hints
 
 
 def extract_valid_emails(text: str, extra_emails: list[str] | None = None) -> list[str]:
@@ -356,6 +392,10 @@ def evaluate_candidate(cand: dict, config: dict, crm_idx: tuple) -> dict:
         if domain_mentioned(d, combined_text):
             reasons.append(f"PRICED_POS_OR_BOOKING ({d})")
 
+    media_hints = [str(h) for h in (cand.get("menu_media_hints") or []) if h]
+    if media_hints and not cand.get("menu_media_verified_clean"):
+        reasons.append(f"MENU_MEDIA_REVIEW ({'; '.join(media_hints[:3])})")
+
     demo_url = pick_demo_url(f"{name} {btype} {note}", config)
     demo_short = short_demo_label(demo_url)
 
@@ -398,6 +438,7 @@ def discover_candidates(queries: list[str], max_per_query: int) -> list[dict]:
             if not emails:
                 continue
             outbound_urls = extract_outbound_urls(html, source_url=url)
+            menu_media_hints = extract_menu_media_hints(html)
             title = re.split(r"\s+[|\-–—]\s+", hit["title"])[0].strip()
             candidates.append(
                 {
@@ -410,6 +451,7 @@ def discover_candidates(queries: list[str], max_per_query: int) -> list[dict]:
                     "note": "discovered via query; verify brick-and-mortar shop, active operation & own-site/POS links",
                     "page_text": text[:4000],
                     "outbound_urls": outbound_urls,
+                    "menu_media_hints": menu_media_hints,
                 }
             )
             time.sleep(0.4)
