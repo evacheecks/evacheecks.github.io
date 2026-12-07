@@ -49,13 +49,13 @@ def check_domain_resolves(domain: str) -> bool:
 def pick_demo_url(vertical_text: str, config: dict) -> str:
     vt = (vertical_text or "").lower()
     demos = config.get("vertical_demos", {})
-    if any(k in vt for k in ("salon", "nail", "spa", "hair", "lash", "brow", "beauty")):
+    if re.search(r"\b(salon|nails?|spa|hair|lash|brow|beauty)\b", vt):
         return demos.get("salon", "https://evacheecks.github.io/demo/linden-and-stone/")
-    if any(k in vt for k in ("barber", "fade", "shave", "grooming")):
+    if re.search(r"\b(barber|barbershop|fade|shave|grooming)\b", vt):
         return demos.get("barber", "https://evacheecks.github.io/demo/northgate-barber-room/")
     if re.search(r"\b(tea|brunch|breakfast|kettle|pub)\b", vt):
         return demos.get("brunch", "https://evacheecks.github.io/demo/the-copper-kettle/")
-    if any(k in vt for k in ("grill", "bbq", "kebab", "steak", "dinner", "bistro", "kitchen", "restaurant")):
+    if re.search(r"\b(grill|bbq|kebab|steak|dinner|bistro|kitchen|restaurant|pizza|tacos|deli)\b", vt):
         return demos.get("restaurant", "https://evacheecks.github.io/demo/saffron-and-salt/")
     return demos.get("cafe", "https://evacheecks.github.io/demo/harbor-street-coffee/")
 
