@@ -66,3 +66,9 @@ CRM-064,Muleshoe Coffee LLC,Cafe,Muleshoe TX US,Email,,,2026-11-18,,,DO_NOT_CONT
 CRM-065,The Sugar Bowl Cafe,Cafe,US,Email,,,2026-11-18,,,DO_NOT_CONTACT_HAS_SIMPLYBOOK,harbor-street-coffee,Struck Nov 18 — SimplyBook booking storefront.
 CRM-066,Josie Rees / Sourdough Jo,Bakery,US,Email,,,2026-11-18,,,DO_NOT_CONTACT_HAS_HOTPLATE,harbor-street-coffee,Struck Nov 18 — Hotplate storefront and home cottage baker.
 CRM-067,Lavnder Cafe + Bar,Cafe,PH,Email,,,2026-11-18,,,DO_NOT_CONTACT_HAS_PRICED_PDF,harbor-street-coffee,Struck Nov 18 — 5-page priced menu PDF (P210-P600).
+CRM-068,El Sauz Taco Shop,Restaurant,Salina KS US,Email,Tmacacaka1@gmail.com,,2026-12-06,,,BOUNCED_DO_NOT_RETRY,saffron-and-salt,Hard bounce Dec 6 13:15 UTC (550 5.1.1 NoSuchUser). Do not retry.
+CRM-069,Cafe 66,Cafe,Albany US,Email,info@neovistahospitality.com,,2026-12-06,,,BOUNCED_DO_NOT_RETRY,harbor-street-coffee,Hard bounce Dec 6 12:04 UTC (550 5.1.10 RecipientNotFound; j.hwang@neovistaequities.com). Do not retry.
+CRM-070,Sacred Rain Barber Studio,Barbershop,Twin Falls ID US,Email,k.garity.456@hotmail.com,,2026-12-06,,,DO_NOT_CONTACT_HAS_BOOKSY,northgate-barber-room,Struck Dec 6 (active Booksy storefront + Fresha); sent in error Entry 217 — no follow-up.
+CRM-071,Pizzeria Antico,Restaurant / Pizza,Twin Falls ID US,Email,pizzeriaantico@yahoo.com,,2026-12-06,,,DO_NOT_CONTACT_HAS_TOAST,saffron-and-salt,Struck Dec 6 (active Toast priced menu $18-$29); sent in error Entry 217 — no follow-up.
+CRM-072,Gardenia's Bistro,Restaurant / Bistro,Tavernier FL US,Email,gardeniasbistro@gmail.com,,2026-12-06,,,DO_NOT_CONTACT_HAS_PRICED_MENU,saffron-and-salt,Struck Dec 6 (Entry 216 — /menu has 4 photographed priced menu pages).
+CRM-073,Brew and Co. Calamba,Cafe,Calamba PH,Email,brewandco.calamba@gmail.com,,2026-12-06,,,DO_NOT_CONTACT_HAS_PRICED_MENU,harbor-street-coffee,Struck Dec 6 (Entry 216 — Carrd menu gallery images P95-P480).
